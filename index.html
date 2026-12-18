@@ -96,8 +96,8 @@
   </footer>
 </div>
 
-<script src="estados.js?v=7"></script>
-<script src="preguntas.js?v=7"></script>
+<script src="estados.js?v=8"></script>
+<script src="preguntas.js?v=8"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -369,7 +369,9 @@ function pintarExamen(){
 function empezarExamen(){
   modo = "examen";
   const elegibles = PREGUNTAS.filter(p=>!(p.tipo==="representante" && !representante.trim()));
-  const cola = [...elegibles].sort(()=>Math.random()-0.5).slice(0,20);
+  const cola = [...elegibles];
+  for(let i=cola.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [cola[i],cola[j]]=[cola[j],cola[i]]; }
+  cola.length = 20;
   examen = { cola, i:0, buenas:0, malas:0, falladas:[], contestada:false, fin:false };
   escrito=""; revisado=false; acerto=false; pintar();
 }
