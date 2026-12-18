@@ -17,7 +17,7 @@
   select,input[type=text]{width:100%;font-size:19px;padding:10px;border:2px solid var(--borde);border-radius:10px;background:#fff}
   .mini{font-size:14px;color:#777}
   .tabs{display:flex;gap:10px;margin:16px 0 4px}
-  .tabs button{flex:1;font-size:19px;font-weight:bold;padding:13px;border-radius:14px;border:2px solid var(--borde);background:#fff;color:var(--rosa);cursor:pointer}
+  .tabs button{flex:1;font-size:16px;font-weight:bold;padding:13px;border-radius:14px;border:2px solid var(--borde);background:#fff;color:var(--rosa);cursor:pointer}
   .tabs button.activo{background:var(--rosa);color:#fff}
   .lecciones{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
   .lecciones button{font-size:16px;padding:8px 11px;border-radius:999px;border:2px solid var(--borde);background:#fff;cursor:pointer}
@@ -80,8 +80,9 @@
   </div>
 
   <div class="tabs">
-    <button id="tab-practicar" class="activo">📚 Practicar las 128</button>
-    <button id="tab-examen">📝 Examen</button>
+    <button id="tab-practicar" class="activo">📚 Practicar</button>
+    <button id="tab-lecciones">🏆 Exámenes por lección</button>
+    <button id="tab-examen">📝 Examen real</button>
   </div>
 
   <main id="app"></main>
@@ -189,6 +190,7 @@ let escrito = "", revisado = false, acerto = false;
 
 $("tab-practicar").onclick = ()=>{ modo="practicar"; escrito=""; revisado=false; pintar(); };
 $("tab-examen").onclick = ()=>{ modo="examen"; examen=null; pintar(); };
+$("tab-lecciones").onclick = ()=>{ modo="lecciones"; examen=null; escrito=""; revisado=false; pintar(); };
 
 function preguntaActual(){
   if(modo==="practicar") return PREGUNTAS[leccion*8+pos];
@@ -400,7 +402,8 @@ function pintarResultado(){
 }
 
 // ---------- Examen de cada lección (sin rayitas) ----------
-function empezarExamenLeccion(){
+function empezarExamenLeccion(n){
+  if(typeof n === "number") leccion = n;
   modo = "examenLeccion";
   const cola = PREGUNTAS.slice(leccion*8, leccion*8+8)
     .filter(p=>!(p.tipo==="representante" && !representante.trim()))
@@ -418,7 +421,7 @@ function pintarExamenLeccion(){
     <p class="marcador" style="text-align:center">📝 Examen de la lección ${examen.leccion+1} · Pregunta ${examen.i+1} de ${examen.cola.length} ·
       ✅ ${examen.buenas} buenas · 💗 ${examen.malas} malas</p>
     ${tarjetaPregunta(p, extra)}
-    <p style="text-align:center"><button class="btn" onclick="document.getElementById('tab-practicar').click()">Volver a practicar 📚</button></p>`;
+    <p style="text-align:center"><button class="btn" onclick="document.getElementById('tab-lecciones').click()">🏆 Todos los exámenes por lección</button></p>`;
   const m = $("mensaje"); if(m) m.innerHTML = mensajeHTML();
   conectarInput(p);
 }
@@ -449,10 +452,27 @@ function pintarResultadoLeccion(){
   </div>`;
 }
 
+function pintarLecciones(){
+  const botones = Array.from({length:16},(_,i)=>{
+    const aprendida = leccionesAprendidas.has(i);
+    return `<button class="btn grande" style="width:100%;margin:6px 0" onclick="empezarExamenLeccion(${i})">
+      ${aprendida?"🏆":"📝"} Examen de la lección ${i+1}${aprendida?" — ¡ya aprendida!":""}</button>`;
+  }).join("");
+  $("app").innerHTML = `<div class="panel">
+    <p class="pregunta">🏆 Exámenes por lección</p>
+    <p>Un examen por cada lección, <b>solo escribir y sin rayitas</b>, para saber que te las aprendiste bien.
+    Si sacas <b>8 de 8</b>, la lección queda marcada con 🏆.
+    Llevas <b>${leccionesAprendidas.size} de 16</b> lecciones aprendidas 💖</p>
+    ${botones}
+  </div>`;
+}
+
 function pintar(){
-  $("tab-practicar").classList.toggle("activo", modo!=="examen");
+  $("tab-practicar").classList.toggle("activo", modo==="practicar");
+  $("tab-lecciones").classList.toggle("activo", modo==="lecciones"||modo==="examenLeccion");
   $("tab-examen").classList.toggle("activo", modo==="examen");
   if(modo==="practicar") pintarPractica();
+  else if(modo==="lecciones") pintarLecciones();
   else if(modo==="examenLeccion") pintarExamenLeccion();
   else pintarExamen();
 }
