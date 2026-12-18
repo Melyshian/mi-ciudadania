@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Ciudadanía 💖</title>
+<style>
+  :root{--rosa:#d63384;--rosa-suave:#fff0f6;--borde:#f7a8c4;--azul:#1450a0;--verde:#1e9e62}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Arial,sans-serif;background:#fff7fa;color:#333;font-size:18px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+  header{text-align:center}
+  h1{color:var(--rosa);font-size:34px;margin:10px 0 2px}
+  .sub{color:#777;margin:0 0 14px}
+  .panel{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:14px 16px;margin:12px 0}
+  label{display:block;font-weight:bold;color:var(--rosa);margin:6px 0 4px}
+  select,input[type=text]{width:100%;font-size:19px;padding:10px;border:2px solid var(--borde);border-radius:10px;background:#fff}
+  .mini{font-size:14px;color:#777}
+  .tabs{display:flex;gap:10px;margin:16px 0 4px}
+  .tabs button{flex:1;font-size:19px;font-weight:bold;padding:13px;border-radius:14px;border:2px solid var(--borde);background:#fff;color:var(--rosa);cursor:pointer}
+  .tabs button.activo{background:var(--rosa);color:#fff}
+  .lecciones{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+  .lecciones button{font-size:16px;padding:8px 11px;border-radius:999px;border:2px solid var(--borde);background:#fff;cursor:pointer}
+  .lecciones button.activa{background:var(--rosa-suave);border-color:var(--rosa);font-weight:bold}
+  .barra{height:14px;background:#fbe3ee;border-radius:999px;overflow:hidden;margin:6px 0}
+  .barra>div{height:100%;background:var(--rosa);width:0;transition:width .3s}
+  .pregunta{font-size:23px;line-height:1.35;margin:8px 0}
+  .num{background:var(--rosa);color:#fff;border-radius:50%;padding:2px 10px;font-weight:bold;font-size:17px}
+  .btn{display:inline-block;font-size:19px;font-weight:bold;padding:12px 18px;border-radius:14px;border:2px solid var(--borde);background:#fff;color:var(--rosa);cursor:pointer;margin:5px 4px 5px 0}
+  .btn.principal{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+  .btn.grande{font-size:21px;padding:15px 22px;width:100%}
+  .rayitas{margin:18px 0 6px;line-height:2.1;word-break:break-word}
+  .palabra{display:inline-block;margin-right:16px;white-space:nowrap}
+  .letra{display:inline-block;min-width:20px;text-align:center;font-size:24px;font-weight:bold;color:var(--azul);border-bottom:3px solid var(--borde);margin:0 2px;padding:0 1px}
+  .letra.mal{color:#d6336c;border-bottom-color:#d6336c}
+  .letra.bien{color:var(--verde);border-bottom-color:var(--verde)}
+  .signo{font-size:22px;color:#999}
+  #respuesta{font-size:22px;text-align:center;letter-spacing:1px}
+  .mensaje{font-size:20px;margin:12px 0;min-height:26px}
+  .mensaje.bien{color:var(--verde);font-weight:bold}
+  .mensaje.suave{color:#a15c7d}
+  .correcta{font-size:22px;font-weight:bold;color:var(--azul)}
+  .marcador{font-size:18px;color:#555}
+  ul.repaso{padding-left:20px} ul.repaso li{margin:10px 0}
+  footer{text-align:center;color:#999;font-size:14px;margin-top:26px;line-height:1.5}
+  a{color:var(--rosa)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="font-size:44px">🇺🇸💖</div>
+    <h1>Mi Ciudadanía</h1>
+    <p class="sub">Practica el examen de cívica de USCIS, poquito a poco y sin prisa.</p>
+  </header>
+
+  <div class="panel">
+    <label for="estado">📍 Tu estado</label>
+    <select id="estado"></select>
+    <label for="representante">Tu representante (opcional)</label>
+    <input type="text" id="representante" placeholder="Escribe su nombre en inglés" autocomplete="off">
+    <p class="mini">Depende de tu distrito. Búscalo gratis en
+      <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a>
+      con tu código postal y escríbelo aquí; queda guardado en tu teléfono.</p>
+  </div>
+
+  <div class="tabs">
+    <button id="tab-practicar" class="activo">📚 Practicar las 128</button>
+    <button id="tab-examen">📝 Examen</button>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    Preguntas oficiales USCIS 2025 (M-1778) · Datos de cargos al 18 de diciembre de 2026.<br>
+    Algunos cargos cambian en enero de 2027: antes de tu entrevista, confirma los nombres nuevos.<br>
+    Tu progreso se guarda solo en este teléfono.
+  </footer>
+</div>
+
+<script src="estados.js"></script>
+<script src="preguntas.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const guardar = (k,v)=>localStorage.setItem("miCiudadania."+k, JSON.stringify(v));
+const leer = (k,d)=>{ try{ const v=JSON.parse(localStorage.getItem("miCiudadania."+k)); return v===null?d:v; }catch(e){ return d; } };
+
+let estadoCod = leer("estado","TX");
+let representante = leer("representante","");
+let aprobadas = new Set(leer("aprobadas",[]));
+let mejorExamen = leer("mejorExamen",null);
+
+const estadoActual = ()=> ESTADOS.find(e=>e.codigo===estadoCod) || ESTADOS[0];
+function respuestaDe(p){
+  const e = estadoActual();
+  switch(p.tipo){
+    case "senador": return e.senadores[0];
+    case "representante": return representante.trim();
+    case "gobernador": return e.gobernador;
+    case "capital": return e.capital;
+    case "presidente": return CARGOS_FEDERALES.presidente;
+    case "vicepresidente": return CARGOS_FEDERALES.vicepresidente;
+    case "speaker": return CARGOS_FEDERALES.speaker;
+    case "chiefJustice": return CARGOS_FEDERALES.chiefJustice;
+    default: return p.a;
+  }
+}
+const soloLetras = s => s.replace(/[^A-Za-z0-9]/g,"");
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function hablar(texto){
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = "en-US"; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(v=>v.lang && v.lang.startsWith("en"));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+// ---------- Selector de estado y representante ----------
+$("estado").innerHTML = ESTADOS.map(e=>
+  `<option value="${e.codigo}"${e.codigo===estadoCod?" selected":""}>${esc(e.nombre)}</option>`).join("");
+$("representante").value = representante;
+$("estado").addEventListener("change", e=>{ estadoCod=e.target.value; guardar("estado",estadoCod); pintar(); });
+$("representante").addEventListener("change", e=>{ representante=e.target.value; guardar("representante",representante); pintar(); });
+
+// ---------- Estado de la pantalla ----------
+let modo = "practicar";
+let leccion = 0, pos = 0;                 // práctica
+let examen = null;                        // {cola, i, buenas, malas, falladas, contestada}
+let escrito = "", revisado = false, acerto = false;
+
+$("tab-practicar").onclick = ()=>{ modo="practicar"; escrito=""; revisado=false; pintar(); };
+$("tab-examen").onclick = ()=>{ modo="examen"; examen=null; pintar(); };
+
+function preguntaActual(){
+  if(modo==="practicar") return PREGUNTAS[leccion*8+pos];
+  return examen ? examen.cola[examen.i] : null;
+}
+
+function rayitasHTML(respuesta){
+  let idx = 0;
+  return respuesta.split(" ").map(palabra=>{
+    const letras = [...palabra].map(c=>{
+      if(!/[A-Za-z0-9]/.test(c)) return `<span class="signo">${esc(c)}</span>`;
+      const t = escrito[idx];
+      let clase = "letra";
+      if(revisado && t) clase += (t.toLowerCase()===c.toLowerCase() ? " bien" : " mal");
+      idx++;
+      return `<span class="${clase}">${t?esc(t):"&nbsp;"}</span>`;
+    }).join("");
+    return `<span class="palabra">${letras}</span>`;
+  }).join("");
+}
+
+function tarjetaPregunta(p, extraHTML){
+  const respuesta = respuestaDe(p);
+  if(p.tipo==="representante" && !respuesta){
+    return `<div class="panel">
+      <p class="pregunta"><span class="num">${p.n}</span> ${esc(p.q)}</p>
+      <button class="btn" onclick="hablar('${esc(p.q).replace(/'/g,"\\'")}')">🔊 Escuchar la pregunta</button>
+      <p class="mensaje suave">Esta depende de tu distrito 💖 Escríbela arriba en «Tu representante»
+      (búscala en house.gov con tu código postal) y aquí podrás practicarla.</p>
+      ${extraHTML}</div>`;
+  }
+  const max = soloLetras(respuesta).length;
+  return `<div class="panel">
+    <p class="pregunta"><span class="num">${p.n}</span> ${esc(p.q)}</p>
+    <button class="btn" onclick="hablar('${esc(p.q).replace(/'/g,"\\'")}')">🔊 Escuchar la pregunta</button>
+    <div class="rayitas">${rayitasHTML(respuesta)}</div>
+    <input type="text" id="respuesta" maxlength="${max}" value="${esc(escrito)}"
+      placeholder="Escribe tu respuesta en inglés" autocomplete="off" autocorrect="off"
+      autocapitalize="words" spellcheck="false" ${acerto|| (modo==="examen"&&examen&&examen.contestada) ? "disabled":""}>
+    <p class="mini">Una rayita por cada letra. No te deja escribir de más. 💖</p>
+    <div id="mensaje"></div>
+    ${extraHTML}
+  </div>`;
+}
+
+function conectarInput(p){
+  const inp = $("respuesta"); if(!inp) return;
+  const max = soloLetras(respuestaDe(p)).length;
+  inp.addEventListener("input", ()=>{
+    escrito = soloLetras(inp.value).slice(0,max);
+    if(inp.value !== escrito) inp.value = escrito;
+    revisado = false;
+    const r = document.querySelector(".rayitas");
+    if(r) r.innerHTML = rayitasHTML(respuestaDe(p));
+  });
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") revisar(); });
+}
+
+function mensajeHTML(){
+  const p = preguntaActual(), respuesta = respuestaDe(p);
+  if(!revisado) return "";
+  if(acerto){
+    let nota = "";
+    if(p.tipo==="senador") nota = `<p class="mini">También es correcto: <b>${esc(estadoActual().senadores[1])}</b>. Con uno de los dos basta. 💖</p>`;
+    return `<p class="mensaje bien">🎉 ¡Muy bien! ¡Respuesta aprobada!</p>
+      <p class="correcta">${esc(respuesta)}</p>${nota}
+      <button class="btn" onclick="hablar('${esc(respuesta).replace(/'/g,"\\'")}')">🔊 Escuchar la respuesta</button>`;
+  }
+  if(modo==="examen"){
+    return `<p class="mensaje suave">Esa no era, pero no pasa nada 💖 La respuesta es:</p>
+      <p class="correcta">${esc(respuesta)}</p>
+      <button class="btn" onclick="hablar('${esc(respuesta).replace(/'/g,"\\'")}')">🔊 Escuchar la respuesta</button>`;
+  }
+  return `<p class="mensaje suave">Casi 💖 Las letras rosadas están mal; corrígelas y prueba otra vez, sin prisa.</p>`;
+}
+
+function revisar(){
+  const p = preguntaActual(); if(!p) return;
+  const respuesta = respuestaDe(p);
+  if(!respuesta) return;
+  revisado = true;
+  acerto = escrito.toLowerCase() === soloLetras(respuesta).toLowerCase();
+  if(modo==="practicar" && acerto){
+    aprobadas.add(p.n); guardar("aprobadas",[...aprobadas]);
+  }
+  if(modo==="examen" && examen && !examen.contestada){
+    examen.contestada = true;
+    if(acerto) examen.buenas++; else { examen.malas++; examen.falladas.push(p); }
+  }
+  pintar();
+}
+
+// ---------- Práctica ----------
+function pintarPractica(){
+  const botones = Array.from({length:16},(_,i)=>{
+    const hechas = PREGUNTAS.slice(i*8,i*8+8).filter(p=>aprobadas.has(p.n)).length;
+    return `<button class="${i===leccion?"activa":""}" onclick="irLeccion(${i})">Lección ${i+1}${hechas===8?" ✅":""}</button>`;
+  }).join("");
+  const p = preguntaActual();
+  const extra = `
+    <div>
+      ${acerto
+        ? `<button class="btn principal grande" onclick="siguientePractica()">${pos<7?"Siguiente pregunta ➜":"Terminar lección 🎉"}</button>`
+        : `<button class="btn principal" onclick="revisar()">Revisar ✔</button>
+           <button class="btn" onclick="pista()">💡 Pista: una letra</button>
+           <button class="btn" onclick="verRespuesta()">👀 Ver respuesta</button>`}
+    </div>
+    <p class="marcador">Lección ${leccion+1} de 16 · Pregunta ${pos+1} de 8 ${aprobadas.has(p.n)?"· ya aprobada ✅":""}</p>`;
+  $("app").innerHTML = `
+    <div class="panel">
+      <p class="marcador" style="margin:4px 0">Tu progreso: <b>${aprobadas.size} de 128</b> aprobadas 💖</p>
+      <div class="barra"><div style="width:${aprobadas.size/128*100}%"></div></div>
+      <div class="lecciones">${botones}</div>
+    </div>
+    ${tarjetaPregunta(p, extra)}`;
+  const m = $("mensaje"); if(m) m.innerHTML = mensajeHTML();
+  conectarInput(p);
+}
+function irLeccion(i){ leccion=i; pos=0; escrito=""; revisado=false; acerto=false; pintar(); }
+function siguientePractica(){
+  escrito=""; revisado=false; acerto=false;
+  if(pos<7) pos++;
+  else if(leccion<15){ leccion++; pos=0; }
+  else { pos=0; }
+  pintar();
+}
+function pista(){
+  const respuesta = soloLetras(respuestaDe(preguntaActual()));
+  let i = 0;
+  while(i<escrito.length && escrito[i].toLowerCase()===respuesta[i].toLowerCase()) i++;
+  escrito = respuesta.slice(0, Math.min(i+1, respuesta.length));
+  revisado = false; pintar();
+  const inp=$("respuesta"); if(inp) inp.focus();
+}
+function verRespuesta(){
+  escrito = soloLetras(respuestaDe(preguntaActual()));
+  revisado = false; pintar();
+}
+
+// ---------- Examen ----------
+function pintarExamen(){
+  if(!examen){
+    const mejor = mejorExamen
+      ? `<p class="marcador">Tu mejor examen: <b>${mejorExamen.buenas} buenas</b> de ${mejorExamen.total} 💖</p>` : "";
+    $("app").innerHTML = `<div class="panel">
+      <p class="pregunta">📝 Examen como el real, pero escrito</p>
+      <p>Te pregunto hasta <b>20 preguntas al azar</b> de las 128, en las rayitas y sin pistas.
+      En cuanto llegues a <b>12 buenas</b>, se acaba y apruebas 🎉
+      Si llegas a 9 malas, se acaba y lo intentamos otro día, sin tristeza.</p>
+      ${mejor}
+      <button class="btn principal grande" onclick="empezarExamen()">Empezar examen 💖</button>
+    </div>`;
+    return;
+  }
+  if(examen.fin){ pintarResultado(); return; }
+  const p = preguntaActual();
+  const extra = examen.contestada
+    ? `<button class="btn principal grande" onclick="siguienteExamen()">Siguiente ➜</button>`
+    : `<button class="btn principal grande" onclick="revisar()">Responder ✔</button>`;
+  $("app").innerHTML = `
+    <p class="marcador" style="text-align:center">Pregunta ${examen.i+1} de hasta 20 ·
+      ✅ ${examen.buenas} buenas · 💗 ${examen.malas} malas</p>
+    ${tarjetaPregunta(p, extra)}`;
+  const m = $("mensaje"); if(m) m.innerHTML = mensajeHTML();
+  conectarInput(p);
+}
+function empezarExamen(){
+  modo = "examen";
+  const elegibles = PREGUNTAS.filter(p=>!(p.tipo==="representante" && !representante.trim()));
+  const cola = [...elegibles].sort(()=>Math.random()-0.5).slice(0,20);
+  examen = { cola, i:0, buenas:0, malas:0, falladas:[], contestada:false, fin:false };
+  escrito=""; revisado=false; acerto=false; pintar();
+}
+function siguienteExamen(){
+  escrito=""; revisado=false; acerto=false;
+  if(examen.buenas>=12 || examen.malas>=9 || examen.i>=19){
+    examen.fin = true;
+    const total = examen.i+1;
+    if(!mejorExamen || examen.buenas>mejorExamen.buenas){
+      mejorExamen = { buenas:examen.buenas, total };
+      guardar("mejorExamen", mejorExamen);
+    }
+  } else { examen.i++; examen.contestada=false; }
+  pintar();
+}
+function pintarResultado(){
+  const aprobado = examen.buenas>=12;
+  const repaso = examen.falladas.length
+    ? `<p><b>Para repasar con calma:</b></p><ul class="repaso">` +
+      examen.falladas.map(p=>`<li>${esc(p.q)}<br><span class="correcta">${esc(respuestaDe(p))}</span></li>`).join("") +
+      `</ul>` : `<p>¡Sin fallar ninguna! 🌟</p>`;
+  $("app").innerHTML = `<div class="panel" style="text-align:center">
+    <div style="font-size:52px">${aprobado?"🎉💖":"💗🌸"}</div>
+    <p class="pregunta">${aprobado?"¡APROBADA!":"Todavía no, y no pasa nada"}</p>
+    <p>Llevaste <b>${examen.buenas} buenas</b> y ${examen.malas} malas
+       en ${examen.i+1} preguntas.${aprobado?" Así mismo apruebas el de verdad.":" Practica un poquito más y lo intentas otra vez."}</p>
+    <div style="text-align:left">${repaso}</div>
+    <button class="btn principal grande" onclick="empezarExamen()">Otro examen 📝</button>
+    <button class="btn grande" onclick="document.getElementById('tab-practicar').click()">Practicar las 128 📚</button>
+  </div>`;
+}
+
+function pintar(){
+  $("tab-practicar").classList.toggle("activo", modo==="practicar");
+  $("tab-examen").classList.toggle("activo", modo==="examen");
+  if(modo==="practicar") pintarPractica(); else pintarExamen();
+}
+pintar();
+</script>
+</body>
+</html>
