@@ -444,8 +444,8 @@ function pintarResultadoLeccion(){
       `</ul>` : `<p>¡Sin fallar ninguna! 🌟</p>`;
   $("app").innerHTML = `<div class="panel" style="text-align:center">
     <div style="font-size:52px">${perfecta?"🏆🎉":"💗🌸"}</div>
-    <p class="pregunta">${perfecta?`¡Ya aprendiste la lección ${examen.leccion+1}!`:`Lección ${examen.leccion+1}: casi, casi`}</p>
-    <p>Sacaste <b>${examen.buenas} de ${total}</b> sin rayitas.${perfecta?" Queda marcada con 🏆.":" Practica las que faltaron y lo intentas otra vez, sin tristeza."}</p>
+    <p class="pregunta">${perfecta?`🎉 ¡PASASTE la lección ${examen.leccion+1}!`:`💗 NO PASASTE la lección ${examen.leccion+1} todavía`}</p>
+    <p>Sacaste <b>${examen.buenas} de ${total}</b> sin rayitas.${perfecta?" ¡Ya te la aprendiste bien! Queda marcada con 🏆.":" Debes seguir estudiando esta lección un poquito más, sin tristeza, y lo intentas otra vez."}</p>
     <div style="text-align:left">${repaso}</div>
     <button class="btn principal grande" onclick="empezarExamenLeccion()">Repetir examen 📝</button>
     <button class="btn grande" onclick="document.getElementById('tab-practicar').click()">Practicar 📚</button>
