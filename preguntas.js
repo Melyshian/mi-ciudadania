@@ -17,17 +17,20 @@ window.PREGUNTAS = [
  {
   "n": 1,
   "q": "What is the form of government of the United States?",
-  "a": "Republic"
+  "a": "Republic",
+  "alt": ["Federal republic", "Constitution-based federal republic"]
  },
  {
   "n": 2,
   "q": "What is the supreme law of the land?",
-  "a": "U.S. Constitution"
+  "a": "U.S. Constitution",
+  "alt": ["Constitution", "The Constitution"]
  },
  {
   "n": 3,
   "q": "Name one thing the U.S. Constitution does.",
-  "a": "Forms the government"
+  "a": "Forms the government",
+  "alt": ["Defines the government", "Protects basic rights"]
  },
  {
   "n": 4,
@@ -37,17 +40,20 @@ window.PREGUNTAS = [
  {
   "n": 5,
   "q": "How are changes made to the U.S. Constitution?",
-  "a": "Amendments"
+  "a": "Amendments",
+  "alt": ["Amendment", "The amendment process"]
  },
  {
   "n": 6,
   "q": "What does the Bill of Rights protect?",
-  "a": "The basic rights of Americans"
+  "a": "The basic rights of Americans",
+  "alt": ["Basic rights", "The rights of Americans"]
  },
  {
   "n": 7,
   "q": "How many amendments does the U.S. Constitution have?",
-  "a": "Twenty-seven"
+  "a": "Twenty-seven",
+  "alt": ["27"]
  },
  {
   "n": 8,
@@ -77,7 +83,8 @@ window.PREGUNTAS = [
  {
   "n": 13,
   "q": "What is the rule of law?",
-  "a": "Everyone must follow the law"
+  "a": "Everyone must follow the law",
+  "alt": ["Everyone follows the law", "No one is above the law"]
  },
  {
   "n": 14,
@@ -92,7 +99,8 @@ window.PREGUNTAS = [
  {
   "n": 16,
   "q": "Name the three branches of government.",
-  "a": "Legislative, executive, and judicial"
+  "a": "Legislative, executive, and judicial",
+  "alt": ["Legislative executive judicial"]
  },
  {
   "n": 17,
@@ -102,12 +110,14 @@ window.PREGUNTAS = [
  {
   "n": 18,
   "q": "What part of the federal government writes laws?",
-  "a": "U.S. Congress"
+  "a": "U.S. Congress",
+  "alt": ["Congress"]
  },
  {
   "n": 19,
   "q": "What are the two parts of the U.S. Congress?",
-  "a": "Senate and House"
+  "a": "Senate and House",
+  "alt": ["Senate and House of Representatives", "The Senate and the House"]
  },
  {
   "n": 20,
@@ -117,12 +127,14 @@ window.PREGUNTAS = [
  {
   "n": 21,
   "q": "How many U.S. senators are there?",
-  "a": "One hundred"
+  "a": "One hundred",
+  "alt": ["100"]
  },
  {
   "n": 22,
   "q": "How long is a term for a U.S. senator?",
-  "a": "Six years"
+  "a": "Six years",
+  "alt": ["6 years", "Six"]
  },
  {
   "n": 23,
@@ -132,12 +144,14 @@ window.PREGUNTAS = [
  {
   "n": 24,
   "q": "How many voting members are in the House of Representatives?",
-  "a": "Four hundred thirty-five"
+  "a": "Four hundred thirty-five",
+  "alt": ["435"]
  },
  {
   "n": 25,
   "q": "How long is a term for a member of the House of Representatives?",
-  "a": "Two years"
+  "a": "Two years",
+  "alt": ["2 years", "Two"]
  },
  {
   "n": 26,
@@ -147,7 +161,8 @@ window.PREGUNTAS = [
  {
   "n": 27,
   "q": "How many senators does each state have?",
-  "a": "Two"
+  "a": "Two",
+  "alt": ["2"]
  },
  {
   "n": 28,
@@ -167,22 +182,26 @@ window.PREGUNTAS = [
  {
   "n": 31,
   "q": "Who does a U.S. senator represent?",
-  "a": "Citizens of their state"
+  "a": "Citizens of their state",
+  "alt": ["People of their state"]
  },
  {
   "n": 32,
   "q": "Who elects U.S. senators?",
-  "a": "Citizens from their state"
+  "a": "Citizens from their state",
+  "alt": ["People from their state"]
  },
  {
   "n": 33,
   "q": "Who does a member of the House of Representatives represent?",
-  "a": "Citizens in their district"
+  "a": "Citizens in their district",
+  "alt": ["People in their district"]
  },
  {
   "n": 34,
   "q": "Who elects members of the House of Representatives?",
-  "a": "Citizens from their district"
+  "a": "Citizens from their district",
+  "alt": ["People from their district"]
  },
  {
   "n": 35,
@@ -192,12 +211,14 @@ window.PREGUNTAS = [
  {
   "n": 36,
   "q": "The President of the United States is elected for how many years?",
-  "a": "Four years"
+  "a": "Four years",
+  "alt": ["4 years", "Four"]
  },
  {
   "n": 37,
   "q": "The President of the United States can serve only two terms. Why?",
-  "a": "Because of the 22nd Amendment"
+  "a": "Because of the 22nd Amendment",
+  "alt": ["22nd Amendment", "Twenty-second Amendment"]
  },
  {
   "n": 38,
@@ -212,7 +233,8 @@ window.PREGUNTAS = [
  {
   "n": 40,
   "q": "If the president can no longer serve, who becomes president?",
-  "a": "The Vice President"
+  "a": "The Vice President",
+  "alt": ["Vice President"]
  },
  {
   "n": 41,
@@ -242,7 +264,8 @@ window.PREGUNTAS = [
  {
   "n": 46,
   "q": "The executive branch has many parts. Name one.",
-  "a": "President"
+  "a": "President",
+  "alt": ["The President"]
  },
  {
   "n": 47,
@@ -257,12 +280,14 @@ window.PREGUNTAS = [
  {
   "n": 49,
   "q": "Why is the Electoral College important?",
-  "a": "It decides who is elected president"
+  "a": "It decides who is elected president",
+  "alt": ["It elects the president", "Electoral College"]
  },
  {
   "n": 50,
   "q": "What is one part of the judicial branch?",
-  "a": "Supreme Court"
+  "a": "Supreme Court",
+  "alt": ["U.S. Supreme Court"]
  },
  {
   "n": 51,
@@ -272,22 +297,26 @@ window.PREGUNTAS = [
  {
   "n": 52,
   "q": "What is the highest court in the United States?",
-  "a": "Supreme Court"
+  "a": "Supreme Court",
+  "alt": ["U.S. Supreme Court"]
  },
  {
   "n": 53,
   "q": "How many seats are on the Supreme Court?",
-  "a": "Nine"
+  "a": "Nine",
+  "alt": ["9"]
  },
  {
   "n": 54,
   "q": "How many Supreme Court justices are usually needed to decide a case?",
-  "a": "Five"
+  "a": "Five",
+  "alt": ["5"]
  },
  {
   "n": 55,
   "q": "How long do Supreme Court justices serve?",
-  "a": "Life"
+  "a": "Life",
+  "alt": ["For life", "Until they retire"]
  },
  {
   "n": 56,
@@ -302,12 +331,14 @@ window.PREGUNTAS = [
  {
   "n": 58,
   "q": "Name one power that is only for the federal government.",
-  "a": "Print paper money"
+  "a": "Print paper money",
+  "alt": ["Print money", "Coin money"]
  },
  {
   "n": 59,
   "q": "Name one power that is only for the states.",
-  "a": "Provide schooling and education"
+  "a": "Provide schooling and education",
+  "alt": ["Education", "Provide education"]
  },
  {
   "n": 60,
@@ -327,22 +358,26 @@ window.PREGUNTAS = [
  {
   "n": 63,
   "q": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.",
-  "a": "Citizens eighteen and older "
+  "a": "Citizens eighteen and older ",
+  "alt": ["Citizens 18 and older", "18 and older", "Eighteen and older"]
  },
  {
   "n": 64,
   "q": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?",
-  "a": "Citizens"
+  "a": "Citizens",
+  "alt": ["U.S. citizens"]
  },
  {
   "n": 65,
   "q": "What are three rights of everyone living in the United States?",
-  "a": "Freedom of expression"
+  "a": "Freedom of expression",
+  "alt": ["Freedom of speech", "Free speech"]
  },
  {
   "n": 66,
   "q": "What do we show loyalty to when we say the Pledge of Allegiance?",
-  "a": "The United States"
+  "a": "The United States",
+  "alt": ["US", "USA", "America"]
  },
  {
   "n": 67,
@@ -357,12 +392,14 @@ window.PREGUNTAS = [
  {
   "n": 69,
   "q": "What are two examples of civic participation in the United States?",
-  "a": "Vote"
+  "a": "Vote",
+  "alt": ["Voting"]
  },
  {
   "n": 70,
   "q": "What is one way Americans can serve their country?",
-  "a": "Vote"
+  "a": "Vote",
+  "alt": ["Voting"]
  },
  {
   "n": 71,
@@ -377,22 +414,26 @@ window.PREGUNTAS = [
  {
   "n": 73,
   "q": "The colonists came to America for many reasons. Name one.",
-  "a": "Freedom"
+  "a": "Freedom",
+  "alt": ["Liberty"]
  },
  {
   "n": 74,
   "q": "Who lived in America before the Europeans arrived?",
-  "a": "American Indians"
+  "a": "American Indians",
+  "alt": ["Native Americans", "American Indian"]
  },
  {
   "n": 75,
   "q": "What group of people was taken and sold as slaves?",
-  "a": "Africans"
+  "a": "Africans",
+  "alt": ["Enslaved Africans", "African slaves"]
  },
  {
   "n": 76,
   "q": "What war did the Americans fight to win independence from Britain?",
-  "a": "American Revolution"
+  "a": "American Revolution",
+  "alt": ["Revolutionary War"]
  },
  {
   "n": 77,
@@ -402,12 +443,14 @@ window.PREGUNTAS = [
  {
   "n": 78,
   "q": "Who wrote the Declaration of Independence?",
-  "a": "Jefferson"
+  "a": "Jefferson",
+  "alt": ["Thomas Jefferson"]
  },
  {
   "n": 79,
   "q": "When was the Declaration of Independence adopted?",
-  "a": "July 4, 1776"
+  "a": "July 4, 1776",
+  "alt": ["July fourth 1776", "4th of July 1776"]
  },
  {
   "n": 80,
@@ -422,12 +465,14 @@ window.PREGUNTAS = [
  {
   "n": 82,
   "q": "What founding document was written in 1787?",
-  "a": "U.S. Constitution"
+  "a": "U.S. Constitution",
+  "alt": ["Constitution", "The Constitution"]
  },
  {
   "n": 83,
   "q": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
-  "a": "Madison"
+  "a": "Madison",
+  "alt": ["James Madison"]
  },
  {
   "n": 84,
@@ -462,7 +507,8 @@ window.PREGUNTAS = [
  {
   "n": 90,
   "q": "What territory did the United States buy from France in 1803?",
-  "a": "Louisiana Territory"
+  "a": "Louisiana Territory",
+  "alt": ["Louisiana"]
  },
  {
   "n": 91,
@@ -472,7 +518,8 @@ window.PREGUNTAS = [
  {
   "n": 92,
   "q": "Name the U.S. war between the North and the South.",
-  "a": "The Civil War"
+  "a": "The Civil War",
+  "alt": ["Civil War"]
  },
  {
   "n": 93,
@@ -492,12 +539,14 @@ window.PREGUNTAS = [
  {
   "n": 96,
   "q": "What U.S. war ended slavery?",
-  "a": "The Civil War"
+  "a": "The Civil War",
+  "alt": ["Civil War"]
  },
  {
   "n": 97,
   "q": "What amendment says all persons born or naturalized in the United States,",
-  "a": "14th Amendment"
+  "a": "14th Amendment",
+  "alt": ["Fourteenth Amendment"]
  },
  {
   "n": 98,
@@ -512,7 +561,8 @@ window.PREGUNTAS = [
  {
   "n": 100,
   "q": "Name one war fought by the United States in the 1900s.",
-  "a": "World War I"
+  "a": "World War I",
+  "alt": ["WWI", "First World War"]
  },
  {
   "n": 101,
@@ -522,7 +572,8 @@ window.PREGUNTAS = [
  {
   "n": 102,
   "q": "When did all women get the right to vote?",
-  "a": "1920"
+  "a": "1920",
+  "alt": ["Nineteen twenty"]
  },
  {
   "n": 103,
@@ -537,7 +588,8 @@ window.PREGUNTAS = [
  {
   "n": 105,
   "q": "Who was president during the Great Depression and World War II?",
-  "a": "Roosevelt"
+  "a": "Roosevelt",
+  "alt": ["Franklin Roosevelt", "Franklin D. Roosevelt", "FDR"]
  },
  {
   "n": 106,
@@ -547,12 +599,14 @@ window.PREGUNTAS = [
  {
   "n": 107,
   "q": "Dwight Eisenhower is famous for many things. Name one.",
-  "a": "General during World War II"
+  "a": "General during World War II",
+  "alt": ["General in World War II"]
  },
  {
   "n": 108,
   "q": "Who was the United States' main rival during the Cold War?",
-  "a": "Soviet Union"
+  "a": "Soviet Union",
+  "alt": ["The Soviet Union", "USSR"]
  },
  {
   "n": 109,
@@ -607,32 +661,38 @@ window.PREGUNTAS = [
  {
   "n": 119,
   "q": "What is the capital of the United States?",
-  "a": "Washington, D.C"
+  "a": "Washington, D.C",
+  "alt": ["Washington DC", "District of Columbia"]
  },
  {
   "n": 120,
   "q": "Where is the Statue of Liberty?",
-  "a": "New York"
+  "a": "New York",
+  "alt": ["New York City", "NYC"]
  },
  {
   "n": 121,
   "q": "Why does the flag have 13 stripes?",
-  "a": "13 original colonies"
+  "a": "13 original colonies",
+  "alt": ["Thirteen original colonies", "13 colonies", "Thirteen colonies"]
  },
  {
   "n": 122,
   "q": "Why does the flag have 50 stars?",
-  "a": "One star for each state"
+  "a": "One star for each state",
+  "alt": ["One star for each state in the Union", "50 stars"]
  },
  {
   "n": 123,
   "q": "What is the name of the national anthem?",
-  "a": "The Star-Spangled Banner"
+  "a": "The Star-Spangled Banner",
+  "alt": ["Star-Spangled Banner", "The national anthem"]
  },
  {
   "n": 124,
   "q": "The Nation's first motto was “E Pluribus Unum.” What does that mean?",
-  "a": "Out of many, one"
+  "a": "Out of many, one",
+  "alt": ["E pluribus unum"]
  },
  {
   "n": 125,

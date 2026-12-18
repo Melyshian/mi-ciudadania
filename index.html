@@ -144,6 +144,22 @@ function respuestaDe(p){
   }
 }
 const soloLetras = s => s.replace(/[^A-Za-z0-9]/g,"");
+/* Respuestas alternativas aceptadas (tipo «or»): números en dígitos o
+   letras, sin «the», U.S./United States y variantes cortas de p.alt. */
+const normalizar = s => soloLetras(s).toLowerCase().replace(/^the/,"");
+function alternativasDe(p){
+  const base = respuestaDe(p);
+  const lista = [base, ...(p.alt||[])];
+  if(p.tipo==="senador") lista.push(estadoActual().senadores[1]);
+  const extra = [];
+  for(const r of lista){
+    extra.push(r.replace(/\bU\.S\./g,"United States"));
+    extra.push(r.replace(/\bUnited States\b/g,"U.S."));
+    extra.push(r.replace(/^The /i,""));
+  }
+  return new Set([...lista, ...extra].map(normalizar).filter(Boolean));
+}
+const maxLetras = p => Math.max(...[...alternativasDe(p)].map(s=>s.length));
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function hablar(texto){
@@ -185,7 +201,7 @@ function rayitasHTML(respuesta){
       if(!/[A-Za-z0-9]/.test(c)) return `<span class="signo">${esc(c)}</span>`;
       const t = escrito[idx];
       let clase = "letra";
-      if(revisado && t) clase += (t.toLowerCase()===c.toLowerCase() ? " bien" : " mal");
+      if(revisado && t) clase += (acerto || t.toLowerCase()===c.toLowerCase() ? " bien" : " mal");
       idx++;
       return `<span class="${clase}">${t?esc(t):"&nbsp;"}</span>`;
     }).join("");
@@ -203,7 +219,7 @@ function tarjetaPregunta(p, extraHTML){
       (búscala en house.gov con tu código postal) y aquí podrás practicarla.</p>
       ${extraHTML}</div>`;
   }
-  const max = soloLetras(respuesta).length;
+  const max = maxLetras(p);
   return `<div class="panel">
     <p class="pregunta"><span class="num">${p.n}</span> ${esc(p.q)}</p>
     <button class="btn" onclick="hablar('${esc(p.q).replace(/'/g,"\\'")}')">🔊 Escuchar la pregunta</button>
@@ -211,7 +227,7 @@ function tarjetaPregunta(p, extraHTML){
     <input type="text" id="respuesta" maxlength="${max}" value="${esc(escrito)}"
       placeholder="Escribe tu respuesta en inglés" autocomplete="off" autocorrect="off"
       autocapitalize="words" spellcheck="false" ${acerto|| (modo==="examen"&&examen&&examen.contestada) ? "disabled":""}>
-    <p class="mini">Una rayita por cada letra. No te deja escribir de más. 💖</p>
+    <p class="mini">Una rayita por cada letra. También valen formas cortas, como 27 en vez de twenty-seven. 💖</p>
     <div id="mensaje"></div>
     ${extraHTML}
   </div>`;
@@ -219,7 +235,7 @@ function tarjetaPregunta(p, extraHTML){
 
 function conectarInput(p){
   const inp = $("respuesta"); if(!inp) return;
-  const max = soloLetras(respuestaDe(p)).length;
+  const max = maxLetras(p);
   inp.addEventListener("input", ()=>{
     escrito = soloLetras(inp.value).slice(0,max);
     if(inp.value !== escrito) inp.value = escrito;
@@ -236,6 +252,7 @@ function mensajeHTML(){
   if(acerto){
     let nota = "";
     if(p.tipo==="senador") nota = `<p class="mini">También es correcto: <b>${esc(estadoActual().senadores[1])}</b>. Con uno de los dos basta. 💖</p>`;
+    else if(p.alt && p.alt.length) nota = `<p class="mini">También vale: <b>${esc(p.alt.join(" · "))}</b> 💖</p>`;
     return `<p class="mensaje bien">🎉 ¡Muy bien! ¡Respuesta aprobada!</p>
       <p class="correcta">${esc(respuesta)}</p>${nota}
       <button class="btn" onclick="hablar('${esc(respuesta).replace(/'/g,"\\'")}')">🔊 Escuchar la respuesta</button>`;
@@ -253,7 +270,7 @@ function revisar(){
   const respuesta = respuestaDe(p);
   if(!respuesta) return;
   revisado = true;
-  acerto = escrito.toLowerCase() === soloLetras(respuesta).toLowerCase();
+  acerto = alternativasDe(p).has(normalizar(escrito));
   if(modo==="practicar" && acerto){
     aprobadas.add(p.n); guardar("aprobadas",[...aprobadas]);
   }
