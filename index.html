@@ -101,13 +101,16 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-/* Candado exclusivo de Melissa: solo el hash SHA-256, nunca la contraseña. */
-const CLAVE_HASH = "c972cbea9d71856ae1d964e6d1f3b0e476cc45d799dce21dce66cefe7c65f84b";
+/* Candado exclusivo de Melissa: solo hashes SHA-256, nunca las contraseñas. */
+const CLAVE_HASHES = [
+  "c972cbea9d71856ae1d964e6d1f3b0e476cc45d799dce21dce66cefe7c65f84b",
+  "f95bc7c1d9ba2ca2b72610e12018b8d3f5f571f8d8393216f1ca89c04e6f2433"
+];
 async function abrirCandado(){
   const texto = $("clave").value.trim();
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
   const hex = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  if(hex === CLAVE_HASH){
+  if(CLAVE_HASHES.includes(hex)){
     localStorage.setItem("miCiudadania.desbloqueado","1");
     $("candado").style.display = "none";
   } else {
