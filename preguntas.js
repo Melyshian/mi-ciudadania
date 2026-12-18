@@ -157,8 +157,8 @@ window.PREGUNTAS = [
  {
   "n": 26,
   "q": "Why do U.S. representatives serve shorter terms than U.S. senators?",
-  "a": "To follow public opinion",
-  "alt": ["To more closely follow public opinion"]
+  "a": "To more closely follow public opinion",
+  "alt": ["To follow public opinion"]
  },
  {
   "n": 27,
@@ -208,8 +208,8 @@ window.PREGUNTAS = [
  {
   "n": 35,
   "q": "Some states have more representatives than other states. Why?",
-  "a": "State population",
-  "alt": ["Because of the state's population"]
+  "a": "Because of the state's population",
+  "alt": ["State population"]
  },
  {
   "n": 36,
@@ -284,8 +284,8 @@ window.PREGUNTAS = [
  {
   "n": 49,
   "q": "Why is the Electoral College important?",
-  "a": "Elects the president",
-  "alt": ["It decides who is elected president", "It elects the president", "Electoral College"]
+  "a": "It decides who is elected president",
+  "alt": ["Elects the president", "It elects the president", "Electoral College"]
  },
  {
   "n": 50,
@@ -335,8 +335,8 @@ window.PREGUNTAS = [
  {
   "n": 58,
   "q": "Name one power that is only for the federal government.",
-  "a": "Print money",
-  "alt": ["Print paper money", "Coin money"]
+  "a": "Print paper money",
+  "alt": ["Print money", "Coin money"]
  },
  {
   "n": 59,
@@ -347,8 +347,8 @@ window.PREGUNTAS = [
  {
   "n": 60,
   "q": "What is the purpose of the 10th Amendment?",
-  "a": "The states or the people",
-  "alt": ["Powers not given to the federal government belong to the states or to the people"]
+  "a": "Powers not given to the federal government belong to the states or to the people",
+  "alt": ["The states or the people"]
  },
  {
   "n": 61,
@@ -483,8 +483,8 @@ window.PREGUNTAS = [
  {
   "n": 84,
   "q": "Why were the Federalist Papers important?",
-  "a": "Explained the Constitution",
-  "alt": ["They helped people understand the U.S. Constitution"]
+  "a": "They helped people understand the U.S. Constitution",
+  "alt": ["Explained the Constitution"]
  },
  {
   "n": 85,
@@ -586,8 +586,8 @@ window.PREGUNTAS = [
  {
   "n": 103,
   "q": "What was the Great Depression?",
-  "a": "Long economic recession",
-  "alt": ["Longest economic recession in modern history"]
+  "a": "Longest economic recession in modern history",
+  "alt": ["Long economic recession"]
  },
  {
   "n": 104,
@@ -608,8 +608,8 @@ window.PREGUNTAS = [
  {
   "n": 107,
   "q": "Dwight Eisenhower is famous for many things. Name one.",
-  "a": "General in World War II",
-  "alt": ["General during World War II"]
+  "a": "General during World War II",
+  "alt": ["General in World War II"]
  },
  {
   "n": 108,
@@ -625,14 +625,14 @@ window.PREGUNTAS = [
  {
   "n": 110,
   "q": "Why did the United States enter the Korean War?",
-  "a": "Stop communism",
-  "alt": ["To stop the spread of communism"]
+  "a": "To stop the spread of communism",
+  "alt": ["Stop communism"]
  },
  {
   "n": 111,
   "q": "Why did the United States enter the Vietnam War?",
-  "a": "Stop communism",
-  "alt": ["To stop the spread of communism"]
+  "a": "To stop the spread of communism",
+  "alt": ["Stop communism"]
  },
  {
   "n": 112,
@@ -649,14 +649,14 @@ window.PREGUNTAS = [
  {
   "n": 114,
   "q": "Why did the United States enter the Persian Gulf War?",
-  "a": "Force Iraq from Kuwait",
-  "alt": ["To force the Iraqi military from Kuwait"]
+  "a": "To force the Iraqi military from Kuwait",
+  "alt": ["Force Iraq from Kuwait"]
  },
  {
   "n": 115,
   "q": "What major event happened on September 11, 2001 in the United States?",
-  "a": "Terrorist attack",
-  "alt": ["Terrorists attacked the United States"]
+  "a": "Terrorists attacked the United States",
+  "alt": ["Terrorist attack"]
  },
  {
   "n": 116,
@@ -688,14 +688,14 @@ window.PREGUNTAS = [
  {
   "n": 121,
   "q": "Why does the flag have 13 stripes?",
-  "a": "13 colonies",
-  "alt": ["13 original colonies", "Thirteen original colonies", "Thirteen colonies"]
+  "a": "13 original colonies",
+  "alt": ["13 colonies", "Thirteen original colonies", "Thirteen colonies"]
  },
  {
   "n": 122,
   "q": "Why does the flag have 50 stars?",
-  "a": "One for each state",
-  "alt": ["One star for each state", "One star for each state in the Union", "50 stars"]
+  "a": "One star for each state",
+  "alt": ["One for each state", "One star for each state in the Union", "50 stars"]
  },
  {
   "n": 123,
@@ -712,8 +712,8 @@ window.PREGUNTAS = [
  {
   "n": 125,
   "q": "What is Independence Day?",
-  "a": "Celebrates U.S. independence",
-  "alt": ["A holiday to celebrate U.S. independence"]
+  "a": "A holiday to celebrate U.S. independence",
+  "alt": ["Celebrates U.S. independence"]
  },
  {
   "n": 126,
@@ -723,13 +723,13 @@ window.PREGUNTAS = [
  {
   "n": 127,
   "q": "What is Memorial Day?",
-  "a": "Honors fallen soldiers",
-  "alt": ["A holiday to honor soldiers who died in military service"]
+  "a": "A holiday to honor soldiers who died in military service",
+  "alt": ["Honors fallen soldiers"]
  },
  {
   "n": 128,
   "q": "What is Veterans Day?",
-  "a": "Honors the military",
-  "alt": ["A holiday to honor people in the U.S. military"]
+  "a": "A holiday to honor people in the U.S. military",
+  "alt": ["Honors the military"]
  }
 ];
