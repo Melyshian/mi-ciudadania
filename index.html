@@ -127,6 +127,7 @@ let estadoCod = leer("estado","TX");
 let representante = leer("representante","");
 let aprobadas = new Set(leer("aprobadas",[]));
 let mejorExamen = leer("mejorExamen",null);
+let leccionesAprendidas = new Set(leer("leccionesAprendidas",[]));
 
 const estadoActual = ()=> ESTADOS.find(e=>e.codigo===estadoCod) || ESTADOS[0];
 function respuestaDe(p){
@@ -193,6 +194,7 @@ function preguntaActual(){
   if(modo==="practicar") return PREGUNTAS[leccion*8+pos];
   return examen ? examen.cola[examen.i] : null;
 }
+const sinRayitas = ()=> modo==="examenLeccion";
 
 function rayitasHTML(respuesta){
   let idx = 0;
@@ -220,14 +222,17 @@ function tarjetaPregunta(p, extraHTML){
       ${extraHTML}</div>`;
   }
   const max = maxLetras(p);
+  const contestada = acerto || (examen && examen.contestada && modo!=="practicar");
   return `<div class="panel">
     <p class="pregunta"><span class="num">${p.n}</span> ${esc(p.q)}</p>
     <button class="btn" onclick="hablar('${esc(p.q).replace(/'/g,"\\'")}')">🔊 Escuchar la pregunta</button>
-    <div class="rayitas">${rayitasHTML(respuesta)}</div>
-    <input type="text" id="respuesta" maxlength="${max}" value="${esc(escrito)}"
+    ${sinRayitas() ? "" : `<div class="rayitas">${rayitasHTML(respuesta)}</div>`}
+    <input type="text" id="respuesta" ${sinRayitas()?"":`maxlength="${max}"`} value="${esc(escrito)}"
       placeholder="Escribe tu respuesta en inglés" autocomplete="off" autocorrect="off"
-      autocapitalize="words" spellcheck="false" ${acerto|| (modo==="examen"&&examen&&examen.contestada) ? "disabled":""}>
-    <p class="mini">Una rayita por cada letra. También valen formas cortas, como 27 en vez de twenty-seven. 💖</p>
+      autocapitalize="words" spellcheck="false" ${contestada ? "disabled":""}>
+    <p class="mini">${sinRayitas()
+      ? "Sin rayitas, como examen de verdad: escribe la respuesta completa. También valen formas cortas, como 27. 💖"
+      : "Una rayita por cada letra. También valen formas cortas, como 27 en vez de twenty-seven. 💖"}</p>
     <div id="mensaje"></div>
     ${extraHTML}
   </div>`;
@@ -237,6 +242,7 @@ function conectarInput(p){
   const inp = $("respuesta"); if(!inp) return;
   const max = maxLetras(p);
   inp.addEventListener("input", ()=>{
+    if(sinRayitas()){ escrito = inp.value; revisado=false; return; }
     escrito = soloLetras(inp.value).slice(0,max);
     if(inp.value !== escrito) inp.value = escrito;
     revisado = false;
@@ -257,7 +263,7 @@ function mensajeHTML(){
       <p class="correcta">${esc(respuesta)}</p>${nota}
       <button class="btn" onclick="hablar('${esc(respuesta).replace(/'/g,"\\'")}')">🔊 Escuchar la respuesta</button>`;
   }
-  if(modo==="examen"){
+  if(modo==="examen"||modo==="examenLeccion"){
     return `<p class="mensaje suave">Esa no era, pero no pasa nada 💖 La respuesta es:</p>
       <p class="correcta">${esc(respuesta)}</p>
       <button class="btn" onclick="hablar('${esc(respuesta).replace(/'/g,"\\'")}')">🔊 Escuchar la respuesta</button>`;
@@ -274,7 +280,7 @@ function revisar(){
   if(modo==="practicar" && acerto){
     aprobadas.add(p.n); guardar("aprobadas",[...aprobadas]);
   }
-  if(modo==="examen" && examen && !examen.contestada){
+  if((modo==="examen"||modo==="examenLeccion") && examen && !examen.contestada){
     examen.contestada = true;
     if(acerto) examen.buenas++; else { examen.malas++; examen.falladas.push(p); }
   }
@@ -285,7 +291,7 @@ function revisar(){
 function pintarPractica(){
   const botones = Array.from({length:16},(_,i)=>{
     const hechas = PREGUNTAS.slice(i*8,i*8+8).filter(p=>aprobadas.has(p.n)).length;
-    return `<button class="${i===leccion?"activa":""}" onclick="irLeccion(${i})">Lección ${i+1}${hechas===8?" ✅":""}</button>`;
+    return `<button class="${i===leccion?"activa":""}" onclick="irLeccion(${i})">Lección ${i+1}${leccionesAprendidas.has(i)?" 🏆":hechas===8?" ✅":""}</button>`;
   }).join("");
   const p = preguntaActual();
   const extra = `
@@ -302,6 +308,8 @@ function pintarPractica(){
       <p class="marcador" style="margin:4px 0">Tu progreso: <b>${aprobadas.size} de 128</b> aprobadas 💖</p>
       <div class="barra"><div style="width:${aprobadas.size/128*100}%"></div></div>
       <div class="lecciones">${botones}</div>
+      <button class="btn principal grande" onclick="empezarExamenLeccion()">📝 Examen de la lección ${leccion+1} (sin rayitas)${leccionesAprendidas.has(leccion)?" 🏆 ya aprendida":""}</button>
+      <p class="mini">Las 8 preguntas de esta lección, solo escribir, sin rayitas ni pistas. Si sacas 8 de 8, ya aprendiste esta lección 🏆</p>
     </div>
     ${tarjetaPregunta(p, extra)}`;
   const m = $("mensaje"); if(m) m.innerHTML = mensajeHTML();
@@ -391,10 +399,62 @@ function pintarResultado(){
   </div>`;
 }
 
+// ---------- Examen de cada lección (sin rayitas) ----------
+function empezarExamenLeccion(){
+  modo = "examenLeccion";
+  const cola = PREGUNTAS.slice(leccion*8, leccion*8+8)
+    .filter(p=>!(p.tipo==="representante" && !representante.trim()))
+    .sort(()=>Math.random()-0.5);
+  examen = { cola, i:0, buenas:0, malas:0, falladas:[], contestada:false, fin:false, leccion };
+  escrito=""; revisado=false; acerto=false; pintar();
+}
+function pintarExamenLeccion(){
+  if(examen.fin){ pintarResultadoLeccion(); return; }
+  const p = preguntaActual();
+  const extra = examen.contestada
+    ? `<button class="btn principal grande" onclick="siguienteExamenLeccion()">Siguiente ➜</button>`
+    : `<button class="btn principal grande" onclick="revisar()">Responder ✔</button>`;
+  $("app").innerHTML = `
+    <p class="marcador" style="text-align:center">📝 Examen de la lección ${examen.leccion+1} · Pregunta ${examen.i+1} de ${examen.cola.length} ·
+      ✅ ${examen.buenas} buenas · 💗 ${examen.malas} malas</p>
+    ${tarjetaPregunta(p, extra)}
+    <p style="text-align:center"><button class="btn" onclick="document.getElementById('tab-practicar').click()">Volver a practicar 📚</button></p>`;
+  const m = $("mensaje"); if(m) m.innerHTML = mensajeHTML();
+  conectarInput(p);
+}
+function siguienteExamenLeccion(){
+  escrito=""; revisado=false; acerto=false;
+  if(examen.i >= examen.cola.length-1){
+    examen.fin = true;
+    if(examen.buenas === examen.cola.length){
+      leccionesAprendidas.add(examen.leccion);
+      guardar("leccionesAprendidas",[...leccionesAprendidas]);
+    }
+  } else { examen.i++; examen.contestada=false; }
+  pintar();
+}
+function pintarResultadoLeccion(){
+  const total = examen.cola.length, perfecta = examen.buenas===total;
+  const repaso = examen.falladas.length
+    ? `<p><b>Para repasar con calma:</b></p><ul class="repaso">` +
+      examen.falladas.map(p=>`<li>${esc(p.q)}<br><span class="correcta">${esc(respuestaDe(p))}</span></li>`).join("") +
+      `</ul>` : `<p>¡Sin fallar ninguna! 🌟</p>`;
+  $("app").innerHTML = `<div class="panel" style="text-align:center">
+    <div style="font-size:52px">${perfecta?"🏆🎉":"💗🌸"}</div>
+    <p class="pregunta">${perfecta?`¡Ya aprendiste la lección ${examen.leccion+1}!`:`Lección ${examen.leccion+1}: casi, casi`}</p>
+    <p>Sacaste <b>${examen.buenas} de ${total}</b> sin rayitas.${perfecta?" Queda marcada con 🏆.":" Practica las que faltaron y lo intentas otra vez, sin tristeza."}</p>
+    <div style="text-align:left">${repaso}</div>
+    <button class="btn principal grande" onclick="empezarExamenLeccion()">Repetir examen 📝</button>
+    <button class="btn grande" onclick="document.getElementById('tab-practicar').click()">Practicar 📚</button>
+  </div>`;
+}
+
 function pintar(){
-  $("tab-practicar").classList.toggle("activo", modo==="practicar");
+  $("tab-practicar").classList.toggle("activo", modo!=="examen");
   $("tab-examen").classList.toggle("activo", modo==="examen");
-  if(modo==="practicar") pintarPractica(); else pintarExamen();
+  if(modo==="practicar") pintarPractica();
+  else if(modo==="examenLeccion") pintarExamenLeccion();
+  else pintarExamen();
 }
 pintar();
 </script>
