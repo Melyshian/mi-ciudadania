@@ -44,9 +44,24 @@
   ul.repaso{padding-left:20px} ul.repaso li{margin:10px 0}
   footer{text-align:center;color:#999;font-size:14px;margin-top:26px;line-height:1.5}
   a{color:var(--rosa)}
+  #candado{position:fixed;inset:0;background:#fff0f6;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  #candado .caja{background:#fff;border:3px solid var(--rosa);border-radius:24px;padding:28px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(231,84,128,.25)}
+  #candado input{width:100%;font-size:20px;padding:14px;border:2px solid #f3b8cd;border-radius:14px;text-align:center;box-sizing:border-box;margin:12px 0}
+  #candado button{width:100%;font-size:20px;font-weight:bold;background:var(--rosa);color:#fff;border:0;border-radius:14px;padding:14px;cursor:pointer}
+  #bloquear{background:none;border:0;color:#c98aa5;font-size:14px;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
+<div id="candado">
+  <div class="caja">
+    <div style="font-size:44px">🔒💖</div>
+    <h1>Mi Ciudadanía</h1>
+    <p class="sub">Escribe tu contraseña, Melissa.</p>
+    <input type="password" id="clave" placeholder="Tu contraseña" autocomplete="current-password">
+    <button id="entrar">Entrar 💖</button>
+    <p class="mensaje suave" id="clave-error"></p>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <div style="font-size:44px">🇺🇸💖</div>
@@ -74,7 +89,8 @@
   <footer>
     Preguntas oficiales USCIS 2025 (M-1778) · Datos de cargos al 18 de diciembre de 2026.<br>
     Algunos cargos cambian en enero de 2027: antes de tu entrevista, confirma los nombres nuevos.<br>
-    Tu progreso se guarda solo en este teléfono.
+    Tu progreso se guarda solo en este teléfono.<br>
+    <button id="bloquear">🔒 Bloquear con contraseña</button>
   </footer>
 </div>
 
@@ -83,6 +99,27 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+/* Candado exclusivo de Melissa: solo el hash SHA-256, nunca la contraseña. */
+const CLAVE_HASH = "bd901df143e570edb2b09263a539676a46714624daaeccbc963d670bb6f23848";
+async function abrirCandado(){
+  const texto = $("clave").value.trim();
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  const hex = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex === CLAVE_HASH){
+    localStorage.setItem("miCiudadania.desbloqueado","1");
+    $("candado").style.display = "none";
+  } else {
+    $("clave-error").textContent = "Esa no es, inténtalo otra vez con calma 💖";
+    $("clave").value = "";
+  }
+}
+if(localStorage.getItem("miCiudadania.desbloqueado") === "1") $("candado").style.display = "none";
+$("entrar").addEventListener("click", abrirCandado);
+$("clave").addEventListener("keydown", e=>{ if(e.key === "Enter") abrirCandado(); });
+$("bloquear").addEventListener("click", ()=>{
+  localStorage.removeItem("miCiudadania.desbloqueado");
+  $("candado").style.display = "flex";
+});
 const guardar = (k,v)=>localStorage.setItem("miCiudadania."+k, JSON.stringify(v));
 const leer = (k,d)=>{ try{ const v=JSON.parse(localStorage.getItem("miCiudadania."+k)); return v===null?d:v; }catch(e){ return d; } };
 
