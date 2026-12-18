@@ -100,7 +100,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 /* Candado exclusivo de Melissa: solo el hash SHA-256, nunca la contraseña. */
-const CLAVE_HASH = "bd901df143e570edb2b09263a539676a46714624daaeccbc963d670bb6f23848";
+const CLAVE_HASH = "c972cbea9d71856ae1d964e6d1f3b0e476cc45d799dce21dce66cefe7c65f84b";
 async function abrirCandado(){
   const texto = $("clave").value.trim();
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
